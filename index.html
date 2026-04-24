@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaCheats — Key Generator</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #080809;
+      --surface:  #111114;
+      --card:     #18181d;
+      --border:   #2a2a32;
+      --border2:  #3a3a45;
+      --text:     #e8e8e8;
+      --muted:    #7a7a88;
+      --white:    #ffffff;
+      --accent:   #d0d0d0;
+      --green:    #50dc64;
+      --red:      #dc5050;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── NAV ── */
+    nav {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+
+    .logo span { color: var(--muted); font-weight: 400; }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--muted);
+      border: 1px solid var(--border2);
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      margin-top: 64px;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: var(--white);
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      margin-top: 48px;
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 28px;
+    }
+
+    .card-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    /* ── FORM ── */
+    .field { margin-bottom: 16px; }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .field input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    .field input:focus { border-color: var(--border2); }
+    .field input::placeholder { color: var(--muted); }
+
+    .btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 13px;
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity .2s, transform .1s;
+    }
+
+    .btn:hover  { opacity: .88; }
+    .btn:active { transform: scale(.98); }
+
+    /* ── RESULT ── */
+    .result {
+      display: none;
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .result.show { display: block; }
+
+    .result-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .result-key {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: var(--white);
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      margin-top: 12px;
+      width: 100%;
+      padding: 10px;
+      background: transparent;
+      border: 1px solid var(--border2);
+      border-radius: 7px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+
+    .copy-btn:hover { background: var(--border); color: var(--white); }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 12px;
+      text-align: center;
+      min-height: 18px;
+    }
+
+    .msg.ok  { color: var(--green); }
+    .msg.err { color: var(--red); }
+
+    /* ── FEATURES ── */
+    .features {
+      margin-top: 56px;
+      width: 100%;
+      max-width: 900px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      padding: 0 24px;
+    }
+
+    .feat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 20px;
+    }
+
+    .feat-icon {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .feat-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--white);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .feat-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 64px;
+      margin-bottom: 32px;
+      font-size: 11px;
+      color: var(--border2);
+      letter-spacing: 1px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Nova<span>Cheats</span></div>
+    <div class="badge">JUJUTSU · v2.0</div>
+  </nav>
+
+  <section class="hero">
+    <h1>Key Generator</h1>
+    <p>Gere sua key de acesso para o NovaCheats</p>
+  </section>
+
+  <div class="card">
+    <div class="card-title">Gerar nova key</div>
+
+    <div class="field">
+      <label>Seu usuário Roblox</label>
+      <input type="text" id="username" placeholder="ex: PlayerXYZ" maxlength="30" />
+    </div>
+
+    <button class="btn" onclick="generateKey()">GERAR KEY</button>
+
+    <div class="result" id="result">
+      <div class="result-label">Sua key</div>
+      <div class="result-key" id="keyDisplay"></div>
+      <button class="copy-btn" onclick="copyKey()">COPIAR KEY</button>
+    </div>
+
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <section class="features">
+    <div class="feat">
+      <div class="feat-icon">👁</div>
+      <div class="feat-title">ESP</div>
+      <div class="feat-desc">Box ao redor dos players, barra de vida colorida, nick e distância em tempo real.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">✈</div>
+      <div class="feat-title">Fly</div>
+      <div class="feat-desc">Voe livremente com WASD. Space para subir, Ctrl para descer. Segue a câmera.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">⚡</div>
+      <div class="feat-title">Speed</div>
+      <div class="feat-desc">Velocidade customizável de 1 a 500. Reaplicada automaticamente ao respawn.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🔑</div>
+      <div class="feat-title">Key System</div>
+      <div class="feat-desc">Proteção por key. Gere aqui e cole no executor para liberar o painel.</div>
+    </div>
+  </section>
+
+  <footer>© 2024 NovaCheats — apenas para fins educacionais</footer>
+
+  <script>
+    // ── Segredo compartilhado com o script .lua ──────────────────────────────
+    // Mude este valor e atualize SALT no NovaCheats.lua também
+    const SALT = "NC_JUJUTSU_2024";
+
+    // FNV-1a 32-bit — mesmo algoritmo implementado no .lua
+    function fnv1a(str) {
+      let h = 0x811c9dc5;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 0x01000193) >>> 0;
+      }
+      return h.toString(16).toUpperCase().padStart(8, "0");
+    }
+
+    // Gera key determinística: mesma entrada → mesma key sempre
+    function buildKey(username) {
+      const seed = SALT + username.trim().toUpperCase();
+      const h    = fnv1a(seed);
+      // formato: NOVA-XXXX-XXXX  (8 hex chars divididos em 2 blocos de 4)
+      return "NOVA-" + h.slice(0, 4) + "-" + h.slice(4, 8);
+    }
+
+    // ── UI ───────────────────────────────────────────────────────────────────
+    function generateKey() {
+      const username = document.getElementById("username").value.trim();
+      const msg      = document.getElementById("msg");
+      const result   = document.getElementById("result");
+      const display  = document.getElementById("keyDisplay");
+
+      if (!username) {
+        msg.textContent = "✕  Insira seu usuário Roblox.";
+        msg.className = "msg err";
+        result.classList.remove("show");
+        return;
+      }
+
+      const key = buildKey(username);
+      display.textContent = key;
+      result.classList.add("show");
+      msg.textContent = "";
+      localStorage.setItem("novaKey_" + username.toLowerCase(), key);
+    }
+
+    function copyKey() {
+      const key = document.getElementById("keyDisplay").textContent;
+      if (!key) return;
+      navigator.clipboard.writeText(key).then(() => {
+        const msg = document.getElementById("msg");
+        msg.textContent = "✓  Key copiada!";
+        msg.className = "msg ok";
+        setTimeout(() => { msg.textContent = ""; }, 2500);
+      }).catch(() => {
+        // fallback para navegadores sem clipboard API
+        const ta = document.createElement("textarea");
+        ta.value = key;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        const msg = document.getElementById("msg");
+        msg.textContent = "✓  Key copiada!";
+        msg.className = "msg ok";
+        setTimeout(() => { msg.textContent = ""; }, 2500);
+      });
+    }
+
+    // Restaura última key gerada ao carregar
+    window.addEventListener("DOMContentLoaded", () => {
+      const input = document.getElementById("username");
+      input.addEventListener("keydown", e => {
+        if (e.key === "Enter") generateKey();
+      });
+    });
+  </script>
+</body>
+</html>
